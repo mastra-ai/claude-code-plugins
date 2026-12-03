@@ -3,7 +3,10 @@
   "displayName": "Mastra Knowledge",
   "version": "0.1.0",
   "description": "Gives Claude Code the Mastra Knowledge an agent scope should see: its pinned pages on a session's first prompt and the pages that bear on each prompt, read through the agent Knowledge MCP.",
-  "author": { "name": "Mastra" },
+  "author": {
+    "name": "Mastra"
+  },
+  "privacyPolicyUrl": "https://mastra.ai/privacy-policy",
   "userConfig": {
     "knowledge_mcp_url": {
       "type": "string",

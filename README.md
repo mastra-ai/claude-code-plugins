@@ -25,31 +25,20 @@ The prompt text goes to your Knowledge server to find matching pages. It goes no
 
 ### Install
 
-1. In Claude Code, add the marketplace:
-
-   ```
-   /plugin marketplace add mastra-ai/claude-code-plugins
-   ```
-
-2. Install the plugin:
-
-   ```
-   /plugin install mastra-knowledge@mastra
-   ```
-
-3. When Claude Code asks for **Agent Knowledge MCP URL**, paste the URL from step 4 below. To change it later, run `/plugin` and configure `mastra-knowledge`.
-
-From a terminal, you can do both steps in one command:
+Get the MCP URL first (see below). Then run this in a terminal:
 
 ```
-claude plugin install mastra-knowledge --marketplace mastra-ai/claude-code-plugins \
+claude plugin marketplace add mastra-ai/claude-code-plugins
+claude plugin install mastra-knowledge@mastra \
   --config knowledge_mcp_url='https://<knowledge host>/v1/knowledge/mcp?agent=<name>'
 ```
 
+To change the URL later, run `/plugin` in Claude Code and configure `mastra-knowledge`.
+
 ### Get the MCP URL
 
-4. In Mastra Knowledge, open **Connect an agent** and pick the agent.
-5. Copy its MCP URL. It has this form:
+1. In Mastra Knowledge, open **Connect an agent** and pick the agent.
+2. Copy its MCP URL. It has this form:
 
    ```
    https://<knowledge host>/v1/knowledge/mcp?agent=<name>
@@ -59,9 +48,9 @@ claude plugin install mastra-knowledge --marketplace mastra-ai/claude-code-plugi
 
 ### Sign in
 
-6. In Claude Code, run `/mcp`.
-7. Pick `plugin:mastra-knowledge:knowledge` and choose **Authenticate**.
-8. Sign in with your Mastra account in the browser tab that opens.
+1. In Claude Code, run `/mcp`.
+2. Pick `plugin:mastra-knowledge:knowledge` and choose **Authenticate**.
+3. Sign in with your Mastra account in the browser tab that opens.
 
 You must be a member of the organization that owns the Knowledge instance. Until you sign in, prompts work but get no Knowledge. The hook does not start a sign-in.
 
