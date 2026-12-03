@@ -1,0 +1,6 @@
+{
+  "knowledge": {
+    "type": "http",
+    "url": "${user_config.knowledge_mcp_url}"
+  }
+}

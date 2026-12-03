@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:mastra-knowledge:knowledge",
+            "tool": "knowledge_context",
+            "input": {
+              "prompt": "${prompt}",
+              "sessionId": "${session_id}",
+              "hookEvent": "${hook_event_name}"
+            },
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "clear|compact",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:mastra-knowledge:knowledge",
+            "tool": "knowledge_context",
+            "input": {
+              "prompt": "",
+              "sessionId": "${session_id}",
+              "pins": true,
+              "hookEvent": "${hook_event_name}"
+            },
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}
