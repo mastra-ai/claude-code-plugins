@@ -25,6 +25,8 @@ The prompt text goes to your Knowledge server to find matching pages. It goes no
 
 ### Install
 
+This repo is private for now. Only people with read access to `mastra-ai/claude-code-plugins` on GitHub can install from it, because Claude Code fetches it with your own git credentials.
+
 Get the MCP URL first (see below). Then run this in a terminal:
 
 ```
