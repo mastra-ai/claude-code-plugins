@@ -28,7 +28,7 @@ The prompt text goes to your Knowledge server to find matching pages.
 Claude Code runs your agent, not Mastra. You give the connection a name, such as `support`, and grant `agent:support` access to specific scopes. For example, let it read support guides and write to a notes scope. Connections with the same ID share those grants. Your own account can further limit access.
 
 1. In Platform, open your Knowledge instance and select **Connect an agent → MCP**.
-2. Select or enter an **Agent ID**. Review the read-only and read-and-write scopes. Ask an organization admin to save any changes.
+2. Select or enter an **Agent ID**. Review **Read-only scopes** and **Read and write scopes**. If you need changes, ask an organization admin to update the scopes and select **Save grants**.
 3. Choose **OAuth** and **Claude Code**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
 
 ### Install

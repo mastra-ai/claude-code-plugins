@@ -15,3 +15,5 @@ Claude Code runs your agent. In Platform, choose **Knowledge → Connect an agen
 Choose **OAuth → Claude Code** and copy the MCP URL, including `?agent=support` for this example. [Install the plugin from the private marketplace](../../README.md#install) with that URL. The plugin registers the MCP server for you.
 
 Start a new Claude Code session. Run `/mcp`, select `plugin:mastra-knowledge:knowledge`, and choose **Authenticate**. Sign in with your Mastra account in the browser. Until you sign in, prompts go through without Knowledge.
+
+At launch Claude Code runs no MCP hook, so pins arrive with the first prompt, not before it.
