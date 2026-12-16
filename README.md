@@ -21,36 +21,33 @@ A hook runs before each prompt reaches Claude, and adds this to it:
 
 The hook only reads. Claude can still use the server's `knowledge_*` tools to read more. It can also write, if your role allows it.
 
-The prompt text goes to your Knowledge server to find matching pages. It goes nowhere else.
+The prompt text goes to your Knowledge server to find matching pages.
+
+### Choose an agent ID and get the MCP URL
+
+Claude Code runs your agent, not Mastra. You give the connection a name, such as `support`, and grant `agent:support` access to specific scopes. For example, let it read support guides and write to a notes scope. Connections with the same ID share those grants. Your own account can further limit access.
+
+1. In Platform, open your Knowledge instance and select **Connect an agent → MCP**.
+2. Select or enter an **Agent ID**. Review **Read-only scopes** and **Read and write scopes**. If you need changes, ask an organization admin to update the scopes and select **Save grants**.
+3. Choose **OAuth** and **Claude Code**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
 
 ### Install
 
 This repo is private for now. Only people with read access to `mastra-ai/claude-code-plugins` on GitHub can install from it, because Claude Code fetches it with your own git credentials.
 
-Get the MCP URL first (see below). Then run this in a terminal:
+Replace the example URL with the URL you copied. Run these commands in a terminal:
 
 ```
 claude plugin marketplace add mastra-ai/claude-code-plugins
 claude plugin install mastra-knowledge@mastra \
-  --config knowledge_mcp_url='https://<knowledge host>/v1/knowledge/mcp?agent=<name>'
+  --config knowledge_mcp_url='https://knowledge-api.mastra.ai/v1/knowledge/mcp?agent=support'
 ```
 
 To change the URL later, run `/plugin` in Claude Code and configure `mastra-knowledge`.
 
-### Get the MCP URL
-
-1. In Mastra Knowledge, open **Connect an agent** and pick the agent.
-2. Copy its MCP URL. It has this form:
-
-   ```
-   https://<knowledge host>/v1/knowledge/mcp?agent=<name>
-   ```
-
-   `<name>` is the agent, for example `support` for `agent:support`. The agent must be declared on the Knowledge instance.
-
 ### Sign in
 
-1. In Claude Code, run `/mcp`.
+1. Start a new Claude Code session and run `/mcp`.
 2. Pick `plugin:mastra-knowledge:knowledge` and choose **Authenticate**.
 3. Sign in with your Mastra account in the browser tab that opens.
 
