@@ -8,10 +8,10 @@ Adds the Knowledge an agent scope should see to each Claude Code prompt, read th
 
 It only reads. Claude can still use the server's `knowledge_*` tools to read more or, with a member's access, write.
 
-## Set up
+## Set up with OAuth
 
-1. In Knowledge, open **Connect an agent**, pick the agent and copy its MCP URL (it ends in `?agent=<name>`).
-2. Install from a terminal: `claude plugin marketplace add mastra-ai/claude-code-plugins`, then `claude plugin install mastra-knowledge@mastra --config knowledge_mcp_url='<that URL>'`.
-3. Run `/mcp`, pick `plugin:mastra-knowledge:knowledge` and sign in. Hooks don't start a sign-in; until you do, prompts go through without Knowledge.
+Claude Code runs your agent. In Platform, choose **Knowledge → Connect an agent → MCP** and give the connection an agent ID, such as `support`. Grant `agent:support` access to the scopes it needs. Other clients using the same ID share those grants.
 
-At launch Claude Code runs no MCP hook, so pins arrive with the first prompt, not before it.
+Choose **OAuth → Claude Code** and copy the MCP URL, including `?agent=support` for this example. [Install the plugin from the private marketplace](../../README.md#install) with that URL. The plugin registers the MCP server for you.
+
+Start a new Claude Code session. Run `/mcp`, select `plugin:mastra-knowledge:knowledge`, and choose **Authenticate**. Sign in with your Mastra account in the browser. Until you sign in, prompts go through without Knowledge.
