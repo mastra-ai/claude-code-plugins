@@ -7,7 +7,7 @@ for (const event of ['UserPromptSubmit', 'SessionStart']) {
   test(`${event} sends only session and event metadata`, () => {
     assert.equal(hooks[event].length, 1);
     const [group] = hooks[event];
-    if (event === 'SessionStart') assert.equal(group.matcher, 'clear|compact');
+    if (event === 'SessionStart') assert.equal(group.matcher, 'startup|clear|compact');
     assert.equal(group.hooks.length, 1);
     const [hook] = group.hooks;
     assert.equal(hook.tool, 'knowledge_context');
