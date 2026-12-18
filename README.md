@@ -4,24 +4,22 @@ Claude Code plugins from [Mastra](https://mastra.ai). This repo is a Claude Code
 
 | Plugin | What it does |
 |---|---|
-| [`mastra-knowledge`](plugins/mastra-knowledge) | Adds the Mastra Knowledge an agent should see to each prompt. |
+| [`mastra-knowledge`](plugins/mastra-knowledge) | Adds pinned Knowledge and updates when pins change. |
 
 ## mastra-knowledge
 
 The plugin connects Claude Code to a Mastra Knowledge instance as one **agent scope**, for example `agent:support`. Claude Code then reads and writes only what that agent may.
 
-### What each prompt gets
+### What the hooks send
 
-A hook runs before each prompt reaches Claude, and adds this to it:
+The hooks send only the **session ID and hook event** to `knowledge_context`. They never send your prompt text or search for matching pages.
 
-- **First prompt of a session:** the agent's pinned pages.
-- **Every prompt:** up to 3 pages that match at least two of the prompt's key words, within about 1,500 tokens.
-- **After `/clear` or compaction:** the pinned pages again.
-- **Nothing**, when no page matches and the pins were already sent.
+- **At startup, after `/clear`, or after compaction:** Claude gets the full pinned context visible to the agent scope.
+- **Before each prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
+
+If the server has no snapshot for the session, it sends the full pinned context again.
 
 The hook only reads. Claude can still use the server's `knowledge_*` tools to read more. It can also write, if your role allows it.
-
-The prompt text goes to your Knowledge server to find matching pages.
 
 ### Choose an agent ID and get the MCP URL
 
@@ -55,8 +53,6 @@ You must be a member of the organization that owns the Knowledge instance. Until
 
 ### Notes
 
-- At launch, Claude Code runs no MCP hook. Pins arrive with the first prompt, not before it.
-- An edit to a page reaches the next prompt that matches the page. An edit to a pinned page reaches Claude after `/clear`, compaction or a new session.
 - If the server can't be reached, the prompt goes through without Knowledge.
 
 ## License

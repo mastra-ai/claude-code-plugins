@@ -1,8 +1,8 @@
 {
   "name": "mastra-knowledge",
   "displayName": "Mastra Knowledge",
-  "version": "0.1.0",
-  "description": "Gives Claude Code the Mastra Knowledge an agent scope should see: its pinned pages on a session's first prompt and the pages that bear on each prompt, read through the agent Knowledge MCP.",
+  "version": "0.1.1",
+  "description": "Adds pinned Mastra Knowledge to Claude Code when a session starts, then sends Claude only changes to those pins.",
   "author": {
     "name": "Mastra"
   },

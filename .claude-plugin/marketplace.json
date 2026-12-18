@@ -11,7 +11,7 @@
     {
       "name": "mastra-knowledge",
       "source": "./plugins/mastra-knowledge",
-      "description": "Adds the Mastra Knowledge an agent scope should see to each prompt: its pinned pages on the first prompt of a session, and the pages that match each prompt.",
+      "description": "Adds pinned Mastra Knowledge to Claude Code when a session starts, then sends Claude only changes to those pins.",
       "category": "productivity",
       "homepage": "https://mastra.ai"
     }
