@@ -1,10 +1,11 @@
 # Mastra Knowledge for Claude Code
 
-Adds the Knowledge an agent scope should see to each Claude Code prompt, read through the agent Knowledge MCP:
+The hooks send only the **session ID and hook event** to `knowledge_context`. They never send your prompt text or search for matching pages.
 
-- **First prompt of a session:** the agent scope's pinned pages.
-- **Every prompt:** up to 3 pages whose name, description or matching lines hold at least two of the prompt's key words, within 1,500 tokens.
-- **After `/clear` or compaction:** the pinned pages again.
+- **At startup, after `/clear`, or after compaction:** Claude gets the full pinned context visible to the agent scope.
+- **Before each prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
+
+If the server has no snapshot for the session, it sends the full pinned context again.
 
 It only reads. Claude can still use the server's `knowledge_*` tools to read more or, with a member's access, write.
 
@@ -15,5 +16,3 @@ Claude Code runs your agent. In Platform, choose **Knowledge → Connect an agen
 Choose **OAuth → Claude Code** and copy the MCP URL, including `?agent=support` for this example. [Install the plugin from the private marketplace](../../README.md#install) with that URL. The plugin registers the MCP server for you.
 
 Start a new Claude Code session. Run `/mcp`, select `plugin:mastra-knowledge:knowledge`, and choose **Authenticate**. Sign in with your Mastra account in the browser. Until you sign in, prompts go through without Knowledge.
-
-At launch Claude Code runs no MCP hook, so pins arrive with the first prompt, not before it.
