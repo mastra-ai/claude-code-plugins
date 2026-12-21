@@ -11,7 +11,7 @@ It only reads. Claude can still use the server's `knowledge_*` tools to read mor
 
 ## Set up with an app token
 
-Follow the [app token instructions](../../README.md#use-an-app-token-instead-of-signing-in). The plugin reads the agent’s environment variable at runtime.
+Follow the [app token instructions](../../README.md#use-an-app-token-instead-of-signing-in). The plugin reads a private file for the agent and server at runtime.
 
 ## Set up with OAuth
 

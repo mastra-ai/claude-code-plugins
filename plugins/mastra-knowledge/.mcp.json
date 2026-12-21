@@ -2,8 +2,6 @@
   "knowledge": {
     "type": "http",
     "url": "${user_config.knowledge_mcp_url}",
-    "headers": {
-      "Authorization": "${user_config.knowledge_authorization}"
-    }
+    "headersHelper": "node \"${CLAUDE_PLUGIN_ROOT}/headers.cjs\""
   }
 }

@@ -45,9 +45,11 @@ To change the URL later, run `/plugin` in Claude Code and configure `mastra-know
 
 ### Use an app token instead of signing in
 
-Set the agent's token in the environment where Claude Code runs. For `agent:support`, use `KNOWLEDGE_SUPPORT_TOKEN`. Use uppercase and replace punctuation with underscores. Never put the token in the install command or plugin configuration.
+Use Node.js on macOS or Linux. On Windows, use WSL for both setup and Claude Code. The header helper uses Node built-ins only.
 
-Copy the plugin command from **App token → Claude Code**. It adds `--config knowledge_authorization='Bearer ${KNOWLEDGE_SUPPORT_TOKEN}'` for this example. Keep the single quotes so Claude Code, not your shell, expands the reference at runtime for tools and both pin hooks. Restart Claude Code after setting the variable. Skip browser sign-in.
+Set `KNOWLEDGE_SUPPORT_TOKEN` in the setup shell for `agent:support`. Copy the plugin command from **App token → Claude Code**. It saves the token in a private file under `~/.mastra/knowledge/<encoded server origin>/support.token` before installation. Do not paste the token into plugin settings. Restart Claude Code. You can unset the variable after setup.
+
+If `/mcp` reports a rejected header, check the token file, its permissions (600), and whether the token is still active. Rerun setup and reconnect. To switch to OAuth, reinstall with the OAuth URL (no `tokenFile=1`). Remove the old file when you no longer need it.
 
 ### Sign in with OAuth
 
