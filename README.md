@@ -14,8 +14,8 @@ The plugin connects Claude Code to a Mastra Knowledge instance as one **agent sc
 
 The hooks send only the **session ID and hook event** to `knowledge_context`. They never send your prompt text or search for matching pages.
 
-- **At startup, after `/clear`, or after compaction:** Claude gets the full pinned context visible to the agent scope.
-- **Before each prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
+- **With the first prompt:** Claude gets the full pinned context visible to the agent scope.
+- **Before each later prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
 
 If the server has no snapshot for the session, it sends the full pinned context again.
 

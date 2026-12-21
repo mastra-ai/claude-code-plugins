@@ -2,7 +2,7 @@
   "name": "mastra-knowledge",
   "displayName": "Mastra Knowledge",
   "version": "0.2.0",
-  "description": "Adds pinned Mastra Knowledge to Claude Code when a session starts, then sends Claude only changes to those pins.",
+  "description": "Adds pinned Mastra Knowledge to Claude Code with the first prompt, then sends Claude only changes to those pins.",
   "author": {
     "name": "Mastra"
   },
