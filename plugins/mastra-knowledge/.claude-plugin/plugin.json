@@ -1,7 +1,7 @@
 {
   "name": "mastra-knowledge",
   "displayName": "Mastra Knowledge",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Adds pinned Mastra Knowledge to Claude Code when a session starts, then sends Claude only changes to those pins.",
   "author": {
     "name": "Mastra"
@@ -12,6 +12,12 @@
       "type": "string",
       "title": "Agent Knowledge MCP URL",
       "description": "The URL from Knowledge > Connect an agent, with ?agent=<name>, e.g. https://<knowledge host>/v1/knowledge/mcp?agent=support"
+    },
+    "knowledge_authorization": {
+      "type": "string",
+      "title": "App token environment reference",
+      "description": "Leave empty for OAuth. For app tokens, use the literal reference from the setup command, e.g. Bearer ${KNOWLEDGE_SUPPORT_TOKEN}. Never enter a token here.",
+      "default": ""
     }
   }
 }

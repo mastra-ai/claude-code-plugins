@@ -27,7 +27,7 @@ Claude Code runs your agent, not Mastra. You give the connection a name, such as
 
 1. In Platform, open your Knowledge instance and select **Connect an agent → MCP**.
 2. Select or enter an **Agent ID**. Review **Read-only scopes** and **Read and write scopes**. If you need changes, ask an organization admin to update the scopes and select **Save grants**.
-3. Choose **OAuth** and **Claude Code**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
+3. Choose **Claude Code** and either **OAuth** or **App token**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
 
 ### Install
 
@@ -43,7 +43,13 @@ claude plugin install mastra-knowledge@mastra \
 
 To change the URL later, run `/plugin` in Claude Code and configure `mastra-knowledge`.
 
-### Sign in
+### Use an app token instead of signing in
+
+Set the agent's token in the environment where Claude Code runs. For `agent:support`, use `KNOWLEDGE_SUPPORT_TOKEN`. Use uppercase and replace punctuation with underscores. Never put the token in the install command or plugin configuration.
+
+Copy the plugin command from **App token → Claude Code**. It adds `--config knowledge_authorization='Bearer ${KNOWLEDGE_SUPPORT_TOKEN}'` for this example. Keep the single quotes so Claude Code, not your shell, expands the reference at runtime for tools and both pin hooks. Restart Claude Code after setting the variable. Skip browser sign-in.
+
+### Sign in with OAuth
 
 1. Start a new Claude Code session and run `/mcp`.
 2. Pick `plugin:mastra-knowledge:knowledge` and choose **Authenticate**.

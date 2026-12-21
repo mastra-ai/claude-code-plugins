@@ -1,6 +1,9 @@
 {
   "knowledge": {
     "type": "http",
-    "url": "${user_config.knowledge_mcp_url}"
+    "url": "${user_config.knowledge_mcp_url}",
+    "headers": {
+      "Authorization": "${user_config.knowledge_authorization}"
+    }
   }
 }

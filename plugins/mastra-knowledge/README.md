@@ -9,6 +9,10 @@ If the server has no snapshot for the session, it sends the full pinned context 
 
 It only reads. Claude can still use the server's `knowledge_*` tools to read more or, with a member's access, write.
 
+## Set up with an app token
+
+Follow the [app token instructions](../../README.md#use-an-app-token-instead-of-signing-in). The plugin reads the agent’s environment variable at runtime.
+
 ## Set up with OAuth
 
 Claude Code runs your agent. In Platform, choose **Knowledge → Connect an agent → MCP** and give the connection an agent ID, such as `support`. Grant `agent:support` access to the scopes it needs. Other clients using the same ID share those grants.
