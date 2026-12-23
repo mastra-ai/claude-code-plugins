@@ -14,8 +14,8 @@ The plugin connects Claude Code to a Mastra Knowledge instance as one **agent sc
 
 The hooks send only the **session ID and hook event** to `knowledge_context`. They never send your prompt text or search for matching pages.
 
-- **At startup, after `/clear`, or after compaction:** Claude gets the full pinned context visible to the agent scope.
-- **Before each prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
+- **With the first prompt:** Claude gets the full pinned context visible to the agent scope.
+- **Before each later prompt:** Claude gets only new or edited pins and short notices for removed pins. If nothing changed, the hook adds nothing.
 
 If the server has no snapshot for the session, it sends the full pinned context again.
 
@@ -27,7 +27,7 @@ Claude Code runs your agent, not Mastra. You give the connection a name, such as
 
 1. In Platform, open your Knowledge instance and select **Connect an agent → MCP**.
 2. Select or enter an **Agent ID**. Review **Read-only scopes** and **Read and write scopes**. If you need changes, ask an organization admin to update the scopes and select **Save grants**.
-3. Choose **OAuth** and **Claude Code**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
+3. Choose **Claude Code** and either **OAuth** or **App token**. Copy the MCP URL from the setup command, including `?agent=support` for this example. Don't add a separate MCP server; the plugin registers one.
 
 ### Install
 
@@ -43,7 +43,15 @@ claude plugin install mastra-knowledge@mastra \
 
 To change the URL later, run `/plugin` in Claude Code and configure `mastra-knowledge`.
 
-### Sign in
+### Use an app token instead of signing in
+
+Use Node.js on macOS or Linux. On Windows, use WSL for both setup and Claude Code. The header helper uses Node built-ins only.
+
+Set `KNOWLEDGE_SUPPORT_TOKEN` in the setup shell for `agent:support`. Copy the plugin command from **App token → Claude Code**. It saves the token in a private file under `~/.mastra/knowledge/<encoded server origin>/support.token` before installation. Do not paste the token into plugin settings. Restart Claude Code. You can unset the variable after setup.
+
+If `/mcp` reports a rejected header, check the token file, its permissions (600), and whether the token is still active. Rerun setup and reconnect. To switch to OAuth, reinstall with the OAuth URL (no `tokenFile=1`). Remove the old file when you no longer need it.
+
+### Sign in with OAuth
 
 1. Start a new Claude Code session and run `/mcp`.
 2. Pick `plugin:mastra-knowledge:knowledge` and choose **Authenticate**.
