@@ -11,7 +11,7 @@
     "knowledge_mcp_url": {
       "type": "string",
       "title": "Agent Knowledge MCP URL",
-      "description": "The URL from Knowledge > Connect an agent, with ?agent=<name>, e.g. https://<knowledge host>/v1/knowledge/mcp?agent=support"
+      "description": "The MCP URL from Knowledge > Connect an agent > MCP. Copy it exactly as shown."
     }
   }
 }
